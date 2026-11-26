@@ -1,0 +1,40 @@
+#### general settings
+name: ceshi
+suffix: ~
+model: video_base4_m
+distortion: sr
+scale: 1
+crop_border: ~
+gpu_ids: [1]
+
+
+#### datasets
+datasets:
+  test:
+    name: REDS4
+    mode: video_samesize_lol
+    dataroot_GT: ./data/lsrw/Eval/Huawei/high
+    dataroot_LQ: ./data/lsrw/Eval/Huawei/low
+    cache_data: true
+    N_frames: 5
+    padding: new_info
+
+
+#### network structures
+network_G:
+  which_model_G: low_light_mamba
+  nf: 64
+  nframes: 5
+  groups: 8
+  front_RBs: 1
+  back_RBs: 1
+  predeblur: true
+  HR_in: true
+  w_TSA: true
+
+
+#### path
+path:
+  root: ./
+  pretrain_model_G: results_path/hw/models/43000_G.pth
+  strict_load: false
