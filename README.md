@@ -15,5 +15,5 @@ python train.py
 Run the following command from the repository root to test the model.
 
 ```bash
-python cs_LOLv1_v2_real.py
+python test.py
 ```
